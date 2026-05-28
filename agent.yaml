@@ -1,0 +1,37 @@
+spec_version: "0.1.0"
+name: second-brain-agent
+version: 0.7.0
+description: >
+  A Personal Knowledge Management AI agent that automatically indexes your markdown
+  notes and their linked content (PDFs, YouTube videos, web pages) into a vector
+  database, then lets you ask questions across your entire personal knowledge base
+  via an MCP server. Built on LangChain, ChromaDB, and OpenAI — inspired by
+  Tiago Forte's Second Brain methodology.
+author: flepied
+license: GPL-3.0
+
+model:
+  preferred: openai:gpt-4o
+  fallback:
+    - openai:gpt-3.5-turbo
+  constraints:
+    temperature: 0.2
+
+skills:
+  - document-indexing
+  - semantic-search
+  - mcp-server
+  - domain-filtering
+  - multi-source-ingestion
+
+runtime:
+  max_turns: 50
+  timeout: 120
+
+compliance:
+  risk_tier: standard
+  supervision:
+    human_in_the_loop: none
+    kill_switch: true
+  data_governance:
+    pii_handling: redact
